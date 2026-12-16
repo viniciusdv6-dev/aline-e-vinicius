@@ -89,7 +89,8 @@ canvas.ff{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .aberta #porta{transform:perspective(600px) rotateY(-78deg)}
 #luz{opacity:0;transition:opacity 1.2s .3s}
 .aberta #luz{opacity:1}
-#bater{font:600 18px/1 'Figtree',sans-serif;color:#1a0f08;background:var(--sun);border:0;border-radius:999px;padding:16px 30px;min-height:48px;cursor:pointer;margin-top:8px;box-shadow:0 0 0 0 #ff7a3d80;animation:pulse 2.2s infinite}
+html,body,button,#cena{touch-action:manipulation}
+#bater{-webkit-tap-highlight-color:transparent;font:600 18px/1 'Figtree',sans-serif;color:#1a0f08;background:var(--sun);border:0;border-radius:999px;padding:16px 30px;min-height:48px;cursor:pointer;margin-top:8px;box-shadow:0 0 0 0 #ff7a3d80;animation:pulse 2.2s infinite}
 #bater:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @keyframes pulse{70%{box-shadow:0 0 0 18px #ff7a3d00}}
 .toc{font-family:var(--hand);font-size:26px;height:36px;color:var(--sun);margin-top:10px}
@@ -414,7 +415,11 @@ bt.addEventListener('click', () => {
   toc.textContent = ['toc.','toc, toc.','toc, toc, toc.'][batidas-1] || '';
   cena.classList.remove('shake'); void cena.offsetWidth; cena.classList.add('shake');
   if (navigator.vibrate) try { navigator.vibrate(40); } catch(_){}
-  if (batidas >= 3) setTimeout(() => { pres.classList.add('aberta'); setTimeout(() => document.getElementById('revela').scrollIntoView({behavior: calm?'auto':'smooth', block:'start'}), 1900); }, 500);
+  if (batidas >= 3) setTimeout(() => {
+    // se o celular deu zoom nos toques, volta pro tamanho normal
+    const vp = document.querySelector('meta[name=viewport]'), orig = vp.content;
+    vp.content = orig + ', maximum-scale=1'; setTimeout(() => { vp.content = orig; }, 600);
+    pres.classList.add('aberta'); setTimeout(() => document.getElementById('revela').scrollIntoView({behavior: calm?'auto':'smooth', block:'start'}), 1900); }, 500);
 });
 
 /* contagem pra viagem */
