@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dois anos de nós</title>
+<meta name="claude:search" content="Uma página de aniversário de namoro de dois anos em forma de trilha pela floresta à noite: uma linha laranja desce pela página ligando fotos do casal com data impressa no canto, como câmera antiga. No fim, uma cabana desenhada: bate três vezes na porta para revelar o presente, com contagem regressiva e lista da mala.">
+<meta name="theme-color" content="#0d1a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1a14;--bg2:#13261d;--ink:#efe9dc;--dim:#a9b8ad;--sun:#ff7a3d;--paper:#f7f3ea;--hand:'Shadows Into Light Two',cursive;--serif:'Gloock',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Figtree',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+canvas.ff{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* abertura */
+#abertura{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 110%,#1f3b2c 0%,var(--bg) 60%)}
+#abertura .pines{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;pointer-events:none}
+#abertura .in{position:relative;z-index:1;padding-block:12vh 22vh}
+.kicker{font-family:var(--hand);font-size:clamp(22px,4vw,30px);color:var(--sun);margin:0 0 .3em}
+#abertura h1{font-size:clamp(64px,15vw,168px);letter-spacing:-.01em}
+.cont{margin:1.4em auto 0;max-width:34ch;color:var(--dim)}
+.cont b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.desce{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:2.4em;color:var(--ink);text-decoration:none;font-family:var(--hand);font-size:22px}
+.desce svg{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* trilha */
+.trilha{position:relative;max-width:1180px;margin:0 auto;padding-block:40px 120px}
+.trilha>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trilha path{fill:none;stroke:var(--sun);stroke-width:2.2;stroke-linecap:round}
+.trilha path.ghost{stroke:#ffffff14;stroke-dasharray:2 9}
+.ano{position:relative;text-align:center;margin:90px 0 40px;font-family:var(--serif);font-size:clamp(80px,18vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1.5px #efe9dc55}
+.m{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,5vw,72px);align-items:center;margin:0 0 clamp(70px,10vw,130px)}
+.m:nth-of-type(even) .txt{order:2}
+.m .dot{position:absolute;left:50%;top:50%;width:1px;height:1px}
+.txt{max-width:30em}
+.m:nth-of-type(odd) .txt{justify-self:end;text-align:right}
+.data{font-family:var(--hand);color:var(--sun);font-size:22px;margin:0}
+.txt h3{font-size:clamp(30px,4.4vw,46px);margin:.1em 0 .35em}
+.txt p{margin:0;color:var(--dim)}
+.fotos{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px}
+.print{position:relative;margin:0 -14px;background:var(--paper);padding:10px 10px 12px;border-radius:2px;box-shadow:0 18px 40px -12px #000a,0 2px 6px #0006;cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.print:nth-child(1){transform:rotate(-4deg);width:min(62%,300px);z-index:2}
+.print:nth-child(2){transform:rotate(3.5deg) translateY(28px);width:min(52%,250px);z-index:1}
+.print:nth-child(3){transform:rotate(-1.5deg) translateY(-18px);width:min(46%,220px);z-index:3}
+.print:nth-child(4){transform:rotate(5deg) translateY(10px);width:min(44%,210px)}
+.print:only-child{width:min(84%,380px)}
+.print:hover{transform:rotate(0) scale(1.03);z-index:5}
+.print img{width:100%;height:auto;filter:saturate(.92) contrast(1.03)}
+.print::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:26px;transform:translateX(-50%) rotate(-3deg);background:#e9dfc8b8;box-shadow:0 1px 2px #0003;z-index:1}
+.stamp{position:absolute;right:20px;bottom:22px;font:600 14px/1 'Courier New',monospace;color:#ff8a3d;text-shadow:0 0 6px #ff5a1a,0 0 1px #ffb27a;letter-spacing:.06em;pointer-events:none}
+.js .m:not(.on) .print{opacity:0;transform:translateY(40px) rotate(0)}
+.js .m:not(.on) .txt{opacity:0;transform:translateY(20px)}
+.txt{transition:opacity .9s,transform .9s}
+
+/* momentos grandes */
+.marco{position:relative;text-align:center;margin:40px 0 clamp(80px,12vw,150px)}
+.marco .grande{font-family:var(--serif);font-size:clamp(56px,13vw,150px);line-height:1;color:var(--sun)}
+.marco .sub{font-family:var(--hand);font-size:clamp(24px,4vw,34px);margin-top:.3em}
+.marco .dot{position:absolute;left:50%;top:50%}
+.m.wide{grid-template-columns:1fr;justify-items:center;text-align:center}
+.m.wide .txt{justify-self:center;text-align:center;order:2}
+.m.wide .print:only-child{width:min(92%,560px);transform:rotate(-1.5deg)}
+
+/* mural */
+#mural{background:var(--bg2);padding-block:clamp(60px,9vw,110px)}
+#mural h2{font-size:clamp(36px,6vw,64px);text-align:center}
+#mural .sub{text-align:center;color:var(--dim);margin:.6em 0 2em}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-width:1180px;margin:0 auto}
+.grade img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:3px;filter:grayscale(1) brightness(.85);transition:filter .5s;cursor:zoom-in}
+.grade img:hover,.grade img.lit{filter:none}
+
+/* presente */
+#presente{position:relative;overflow:hidden;min-height:100svh;padding-block:clamp(70px,10vw,120px) 0;text-align:center;
+  background:linear-gradient(#13261d,#0a1410 55%,#08100c)}
+#presente h2{font-size:clamp(40px,8vw,84px);position:relative;z-index:1}
+#presente .lead{position:relative;z-index:1;color:var(--dim);max-width:34ch;margin:.8em auto 0}
+.cena{position:relative;z-index:1;width:min(560px,100%);margin:20px auto 0}
+.cena svg{width:100%;height:auto;overflow:visible}
+#porta{transform-box:fill-box;transform-origin:left center;transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+.aberta #porta{transform:perspective(600px) rotateY(-78deg)}
+#luz{opacity:0;transition:opacity 1.2s .3s}
+.aberta #luz{opacity:1}
+#bater{font:600 18px/1 'Figtree',sans-serif;color:#1a0f08;background:var(--sun);border:0;border-radius:999px;padding:16px 30px;min-height:48px;cursor:pointer;margin-top:8px;box-shadow:0 0 0 0 #ff7a3d80;animation:pulse 2.2s infinite}
+#bater:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@keyframes pulse{70%{box-shadow:0 0 0 18px #ff7a3d00}}
+.toc{font-family:var(--hand);font-size:26px;height:36px;color:var(--sun);margin-top:10px}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#revela{display:none;position:relative;z-index:1;padding:20px 0 0}
+.aberta #revela{display:block;animation:sobe 1.2s 1.2s both}
+.aberta #bater,.aberta .toc{display:none}
+@keyframes sobe{from{opacity:0;transform:translateY(30px)}}
+#revela h3{font-size:clamp(34px,6.5vw,62px);max-width:16ch;margin:0 auto}
+#revela .txt2{max-width:38ch;margin:1em auto 0;color:var(--dim)}
+.bilhete{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;max-width:560px;margin:36px auto 0;background:var(--paper);color:#1d2a22;border-radius:14px;padding:22px clamp(16px,4vw,32px);box-shadow:0 30px 60px -20px #000}
+.bilhete .l{font-size:14px;color:#5d6b61}
+.bilhete .d{font-family:var(--serif);font-size:clamp(28px,6vw,44px);line-height:1}
+.bilhete .w{font-family:var(--hand);font-size:22px;color:#c4521c}
+.bilhete .seta{color:#c4521c}
+.falta{margin-top:22px;font-family:var(--hand);font-size:26px;color:var(--sun)}
+.malas{max-width:560px;margin:56px auto 0;text-align:left}
+.malas h3{font-size:clamp(32px,6vw,52px);text-align:center;margin-bottom:.5em}
+.malas ul{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}
+.malas li{break-inside:avoid}
+.malas label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;font-family:var(--hand);font-size:22px}
+.malas input{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--dim);border-radius:5px;display:grid;place-items:center;margin:0}
+.malas input:checked{background:var(--sun);border-color:var(--sun)}
+.malas input:checked::after{content:"";width:6px;height:11px;border:solid #1a0f08;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.malas input:checked+span{text-decoration:line-through;color:var(--dim)}
+.malas input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.musica{display:inline-block;margin-top:2em;color:var(--sun);font-family:var(--hand);font-size:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;padding:8px 4px}
+.musica i{font-style:normal}
+.musica+.desce{margin-top:1em}
+.trilha-sonora{color:var(--dim);font-size:14px;padding-bottom:max(60px,env(safe-area-inset-bottom))}.trilha-sonora a{color:var(--dim)}
+.onde{font-family:var(--hand);font-size:24px;color:var(--sun);margin:.5em 0 0}
+.cab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;max-width:640px;margin:40px auto 0;padding:0 6px}
+.cab .print{margin:0;width:auto!important;padding:8px 8px 34px}
+.cab .print:nth-child(1){grid-column:1/-1;transform:rotate(-1.5deg)}
+.cab .print:nth-child(2){transform:rotate(2deg);grid-row:span 2;align-self:start}
+.cab .print:nth-child(3){transform:rotate(-2.5deg)}
+.cab .print:nth-child(4){transform:rotate(1.5deg)}
+.cab .print:nth-child(5){transform:rotate(-1deg);grid-column:1/-1;width:min(70%,320px)!important;justify-self:center}
+.cab figcaption{position:absolute;left:0;right:0;bottom:4px;font-family:var(--hand);font-size:20px;color:#3a2a1e;text-align:center}
+.cab .print:hover{transform:scale(1.02)}
+#portao{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;background:var(--bg);padding:24px}
+#portao[hidden]{display:none}
+#portao .pt{color:var(--dim);margin:0 0 18px}
+#comecar{font:600 18px/1 'Figtree',sans-serif;color:#1a0f08;background:var(--sun);border:0;border-radius:999px;padding:16px 34px;min-height:48px;cursor:pointer}
+#som{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff30;background:#0d1a14cc;color:var(--sun);font-size:20px;cursor:pointer}
+#som.off{color:var(--dim);text-decoration:line-through}
+#yt{position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none}
+.fim{font-family:var(--serif);font-size:clamp(40px,8vw,80px);padding:90px 0 40px}
+.ass{font-family:var(--hand);font-size:28px;color:var(--sun);padding-bottom:30px}
+
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:92svh}
+dialog::backdrop{background:#050a07e6}
+dialog img{max-height:86svh;width:auto;margin:auto;border:10px solid var(--paper);border-bottom-width:40px}
+dialog p{font-family:var(--hand);font-size:22px;color:var(--ink);text-align:center;margin:8px 0 0}
+
+@media(max-width:720px){
+  .m,.m.wide{grid-template-columns:1fr;gap:26px}
+  .m .txt,.m:nth-of-type(odd) .txt,.m:nth-of-type(even) .txt{order:2;justify-self:center;text-align:center}
+  .print:nth-child(1){width:min(60%,260px)}
+  .print:nth-child(n+2){width:min(48%,210px)}
+  .malas ul{columns:1}
+  .trilha{padding-left:34px}
+  .ano{font-size:clamp(72px,24vw,120px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="portao" hidden>
+  <p class="kicker">Oi, Aline.</p>
+  <p class="pt">Aumenta o volume e toca aqui.</p>
+  <button id="comecar" type="button">Começar</button>
+</div>
+<button id="som" type="button" hidden aria-label="Pausar a música">♪</button>
+<div id="yt" aria-hidden="true"></div>
+
+<section id="abertura">
+  <canvas class="ff" aria-hidden="true"></canvas>
+  <svg class="pines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0f2219" d="M0 400V250l40-90 30 70 40-140 45 120 30-60 50 130 40-160 50 150 35-80 45 110 40-150 50 140 30-70 40 100 45-170 50 160 35-90 40 120 45-140 50 150 30-60 40 90 45-150 50 140 40-80 35 110 45-130 50 160V400z"/>
+    <path fill="#0a1711" d="M0 400V320l55-110 35 80 50-130 45 140 40-70 55 120 45-150 50 160 30-60 50 100 45-140 50 150 35-90 45 110 50-160 45 170 40-80 50 90 40-130 45 150 35-70 45 100V400z"/>
+  </svg>
+  <div class="in band">
+    <p class="kicker">Aline e Vinícius · 16.12.2024</p>
+    <h1>Dois anos.</h1>
+    <p class="cont" id="contador">Setecentos e trinta dias de nós.</p>
+    <a class="musica" href="https://www.youtube.com/results?search_query=Depois+da+Lida+Cesar+Oliveira+Rogerio+Melo" target="_blank" rel="noopener">Antes, coloca <i>Depois da Lida</i> pra tocar</a>
+    <a class="desce" href="#comeco">e desce devagar
+      <svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 2c-2 8 2 14 0 28M3 23l8 9 8-9"/></svg>
+    </a>
+  </div>
+</section>
+
+<main class="trilha band" id="comeco">
+  <svg aria-hidden="true"><path class="ghost" id="tg"/><path id="tp"/><circle id="lanterna" r="6" fill="#ffb27a" opacity="0"/></svg>
+  <div id="linha"></div>
+</main>
+
+<section id="mural" class="band">
+  <h2>E tudo o que coube no meio</h2>
+  <p class="sub">Cinquenta e tantas fotos. Toca em qualquer uma.</p>
+  <div class="grade" id="grade"></div>
+</section>
+
+<section id="presente" class="band">
+  <canvas class="ff" aria-hidden="true"></canvas>
+  <h2>Agora, o presente.</h2>
+  <p class="lead">Tem uma porta no fim dessa trilha. Bate três vezes.</p>
+  <div class="cena" id="cena">
+    <svg viewBox="0 0 560 380" role="img" aria-label="Uma cabana de madeira entre pinheiros, à noite, com a janela acesa">
+      <defs>
+        <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd089"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+        <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb46a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="470" cy="60" r="26" fill="#f4ecd6" opacity=".9"/>
+      <circle cx="481" cy="54" r="24" fill="#0f1f17"/>
+      <g fill="#0f2219">
+        <path d="M40 330 80 150l40 180z"/><path d="M90 330 125 190l35 140z"/><path d="M420 330 460 140l42 190z"/><path d="M470 330 505 200l34 130z"/>
+      </g>
+      <ellipse cx="280" cy="338" rx="250" ry="16" fill="#060d09"/>
+      <ellipse id="luz" cx="280" cy="300" rx="190" ry="110" fill="url(#gl)"/>
+      <!-- cabana -->
+      <path d="M150 330V200h260v130z" fill="#5b3a24"/>
+      <path d="M150 330V200h130v130z" fill="#4c301d"/>
+      <g stroke="#3a2415" stroke-width="2"><path d="M150 222h260M150 246h260M150 270h260M150 294h260M150 318h260"/></g>
+      <path d="M128 208 280 96l152 112z" fill="#2c1b10"/>
+      <path d="M128 208 280 96l14 10-150 112z" fill="#3b2516"/>
+      <path d="M340 140v-34h22v50z" fill="#3a2415"/>
+      <rect x="318" y="226" width="58" height="46" rx="2" fill="url(#gw)"/>
+      <path d="M347 226v46M318 249h58" stroke="#3a2415" stroke-width="4"/>
+      <rect x="200" y="238" width="62" height="92" fill="url(#gw)"/>
+      <g id="porta"><rect x="200" y="238" width="62" height="92" fill="#7a4d2c"/><path d="M215 238v92M231 238v92M247 238v92" stroke="#5c3720" stroke-width="2"/><circle cx="252" cy="288" r="3.5" fill="#e8c27a"/></g>
+      <path d="M188 330h86v6h-86z" fill="#3a2415"/>
+      <g fill="#ffd089"><circle cx="110" cy="250" r="2"/><circle cx="455" cy="270" r="2"/><circle cx="500" cy="230" r="1.6"/><circle cx="70" cy="290" r="1.6"/></g>
+    </svg>
+  </div>
+  <button id="bater" type="button">Bater na porta</button>
+  <div class="toc" id="toc" aria-live="polite"></div>
+
+  <div id="revela" aria-live="polite">
+    <p class="kicker">Lá dentro tem</p>
+    <h3>duas noites numa cabana no meio do mato.</h3>
+    <p class="onde">Aura · Cabana Pitanga · Três Passos</p>
+    <p class="txt2">Paredes de vidro no meio das árvores, banheira de hidromassagem, deck de madeira e nenhum compromisso. Só eu, você e o barulho do mato. Sem relógio, sem pressa.</p>
+    <div class="cab"><figure class="print"><img src="fotos/cabana-banheira.jpg" width="555" height="480" alt="a banheira" data-n="cabana-banheira"><figcaption>a banheira</figcaption></figure><figure class="print"><img src="fotos/cabana-fora.jpg" width="181" height="240" alt="a cabana" data-n="cabana-fora"><figcaption>a cabana</figcaption></figure><figure class="print"><img src="fotos/cabana-noite.jpg" width="268" height="238" alt="de noite" data-n="cabana-noite"><figcaption>de noite</figcaption></figure><figure class="print"><img src="fotos/cabana-cama.jpg" width="268" height="228" alt="a cama" data-n="cabana-cama"><figcaption>a cama</figcaption></figure><figure class="print"><img src="fotos/cabana-deck.jpg" width="268" height="238" alt="o deck" data-n="cabana-deck"><figcaption>o deck</figcaption></figure></div>
+    <div class="bilhete">
+      <div><div class="l">ida</div><div class="d">21.12</div><div class="w">segunda-feira</div></div>
+      <svg class="seta" width="42" height="20" viewBox="0 0 42 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10c12-4 24 4 37 0M32 3l7 7-7 7"/></svg>
+      <div><div class="l">volta</div><div class="d">23.12</div><div class="w">quarta-feira</div></div>
+    </div>
+    <p class="falta" id="falta"></p>
+
+    <div class="malas">
+      <h3>Arruma as malas.</h3>
+      <ul id="lista"></ul>
+    </div>
+
+    <p class="fim">Feliz dois anos.</p>
+    <p class="ass">Te amo, Aline. Bora pro mato?<br>— Vinícius</p>
+    <p class="trilha-sonora">Trilha sonora: <a href="https://www.youtube.com/results?search_query=Depois+da+Lida+Cesar+Oliveira+Rogerio+Melo" target="_blank" rel="noopener">Depois da Lida, César Oliveira e Rogério Melo</a></p>
+  </div>
+</section>
+
+<dialog id="dlg"><img alt=""><p></p></dialog>
+
+<script>
+{
+const D = [
+ {ano:2024},
+ {d:'16 de novembro de 2024',f:['IMG_3739','IMG_3744'],t:'Antes de ter nome',p:'A gente ainda não sabia o que era isso. Mas já fazia biquinho junto pra foto.'},
+ {d:'mais tarde, na mesma noite',f:['6376C909'],t:'Tão escuro que a câmera não viu',p:'Eu lembro de tudo mesmo assim.'},
+ {marco:'16 · 12 · 2024',sub:'o dia em que virou nós'},
+ {ano:2025},
+ {d:'31 de dezembro de 2024',f:['acf2a553','47951080','2f139eda'],t:'Nosso primeiro Ano Novo',p:'Duas semanas de namoro e a gente já dançando no meio da festa, com a melhor risada da noite.'},
+ {d:'11 de janeiro',f:['IMG_4345','IMG_4358','IMG_4366'],t:'Um campo inteiro só pra gente',p:'Um beijo roubado, uma careta e o fim de tarde passando devagar.'},
+ {d:'12 de janeiro, duas da manhã',f:['IMG_4381','IMG_4386'],t:'Noite de máscara',p:'Cara de barro, zero vergonha. A gente também é isso.'},
+ {d:'25 de janeiro',f:['IMG_4493','IMG_4499'],t:'Na frente do muro colorido',p:'Um sábado qualquer que virou uma das minhas fotos favoritas.'},
+ {d:'maio e junho',f:['D93BF9F8','A7C20A78','0AB2FD42'],t:'As fotos que ninguém vê',p:'Selfie torta, cortina de fundo, biquinho. As que não vão pro Instagram são as que eu mais gosto.'},
+ {d:'junho e julho',f:['3244e4e8','IMG_5641'],t:'Mesma camisa, mesma bandeira',p:'O Rotaract fez da gente uma dupla também fora de casa.'},
+ {d:'12 de julho',f:['IMG_5776'],t:'Na beira do rio',p:'A primeira de muitas fotos com essa água marrom atrás da gente.'},
+ {d:'22 de julho',f:['FB34C241','IMG_5837'],t:'Inverno de roupão',p:'Frio de julho e roupões combinando. Ninguém tira essa foto de mim.'},
+ {d:'10 de agosto',f:['IMG_6002','IMG_6004'],t:'Você no cavalo, eu de fotógrafo',p:'Estrada de chão, sol de inverno e o meu lugar preferido: do teu lado.'},
+ {d:'21 de setembro',f:['IMG_6240','IMG_6242'],t:'De pilcha',p:'Lenço azul, bota, bombacha. E você de saia verde, mais linda que todo o resto.'},
+ {d:'22 de novembro',f:['IMG_6519'],t:'Máscara, parte dois',p:'Agora em preto. Tradição é tradição.'},
+ {d:'16 de dezembro de 2025, 23h18',f:['IMG_6697','IMG_6683','IMG_6663'],t:'Um ano',p:'Nosso primeiro 16 de dezembro. Pertinho, sorrindo, do jeito que a gente é.'},
+ {ano:2026},
+ {d:'1º de janeiro',f:['1d72fac9'],t:'Feliz 2026',p:'Segunda virada juntos. O dourado já virou nosso.'},
+ {d:'10 de janeiro',f:['IMG_6974','0F12E9A3'],t:'De volta pro rio',p:'Céu fechado, sorriso aberto.'},
+ {d:'15 de fevereiro',f:['IMG_7052'],t:'Pé na pedra, água gelada',p:'A cachoeira, o verão e você.'},
+ {d:'21 de abril',f:['3e7926a3','5f99dc7e'],t:'Correndo junto',p:'Até no treino você ri pra mim.'},
+ {d:'maio',f:['IMG_7459','IMG_7537','A178C264'],t:'Maio',p:'Cachecol, Rotary e você deitada no meu ombro.'},
+ {d:'7 de junho',f:['IMG_7803'],t:'Flor no cabelo',p:'Se eu tivesse que escolher uma foto pra contar esses dois anos, talvez fosse essa.',wide:1},
+ {d:'10 de junho',f:['IMG_7886','IMG_7874'],t:'Seus vinte',p:'Balão dourado, beijo no rosto e eu do teu lado comemorando teus 20 anos.'},
+ {d:'21 de junho',f:['IMG_8122'],t:'O rio cheio',p:'Ele muda toda vez. A gente continua indo ver.'},
+ {d:'julho',f:['IMG_8215','022DA1CC','8D0E2F37','B50D2159'],t:'Julho dourado',p:'Pôr do sol no carro, vento na beira do rio.'},
+ {d:'setembro',f:['IMG_8684','IMG_8641'],t:'Colo',p:'Sem lugar especial, sem motivo. Só nós.'},
+ {d:'21 de setembro',f:['b5dd13aa'],t:'De pilcha, segundo setembro',p:'As bandeiras atrás, você do lado. Um ano depois e ainda o mesmo orgulho.'},
+ {d:'4 de outubro',f:['IMG_8805','IMG_8812'],t:'Deitados na grama',p:'De longe e de perto.'},
+ {d:'novembro',f:['DD8D7A3D','IMG_9095'],t:'E chegamos aqui',p:'Dois anos de fotos, de rios, de festas e de noites normais. E o melhor ainda está por vir.'}
+];
+const ST = {"IMG_7537": "'26 05 16", "IMG_6242": "'25 09 21", "B50D2159": "'26 07 18", "IMG_3739": "'24 11 16", "IMG_6519": "'25 11 22", "IMG_6240": "'25 09 21", "IMG_6004": "'25 08 10", "IMG_6002": "'25 08 10", "A7C20A78": "'25 05 17", "0F12E9A3": "'26 01 10", "IMG_4493": "'25 01 25", "da040d4f": "'25 01 01", "IMG_6683": "'25 12 16", "IMG_7803": "'26 06 07", "IMG_3744": "'24 11 16", "82E081CE": "'26 07 12", "0BFC1060": "'25 10 24", "IMG_8805": "'26 10 04", "A178C264": "'26 05 24", "D93BF9F8": "'25 05 17", "IMG_8812": "'26 10 04", "acf2a553": "'24 12 31", "b5dd13aa": "'26 09 21", "47951080": "'25 01 01", "IMG_6974": "'26 01 10", "8D0E2F37": "'26 07 18", "IMG_5641": "'25 06 29", "IMG_4358": "'25 01 11", "2f139eda": "'25 01 01", "3244e4e8": "'25 07 01", "6376C909": "'24 11 16", "IMG_4499": "'25 01 25", "IMG_8641": "'26 09 07", "IMG_4366": "'25 01 11", "IMG_8684": "'26 09 17", "IMG_7459": "'26 05 09", "IMG_4381": "'25 01 12", "0AB2FD42": "'25 06 12", "IMG_7886": "'26 06 10", "IMG_6663": "'25 12 16", "IMG_7874": "'26 06 10", "IMG_5837": "'25 07 22", "c665a9c9": "'25 01 01", "1d72fac9": "'26 01 01", "IMG_4386": "'25 01 12", "FB34C241": "'25 07 22", "IMG_7052": "'26 02 15", "IMG_4345": "'25 01 11", "DD8D7A3D": "'26 11 08", "3e7926a3": "'26 04 21", "IMG_6238": "'25 09 21", "022DA1CC": "'26 07 12", "IMG_9095": "'26 11 14", "5f99dc7e": "'26 04 21", "IMG_8215": "'26 07 12", "IMG_5776": "'25 07 12", "IMG_6697": "'25 12 16", "IMG_8122": "'26 06 21"};
+const ORDER = ["IMG_3739", "IMG_3744", "6376C909", "acf2a553", "da040d4f", "c665a9c9", "47951080", "2f139eda", "IMG_4345", "IMG_4358", "IMG_4366", "IMG_4381", "IMG_4386", "IMG_4493", "IMG_4499", "D93BF9F8", "A7C20A78", "0AB2FD42", "IMG_5641", "3244e4e8", "IMG_5776", "FB34C241", "IMG_5837", "IMG_6002", "IMG_6004", "IMG_6238", "IMG_6240", "IMG_6242", "0BFC1060", "IMG_6519", "IMG_6663", "IMG_6683", "IMG_6697", "1d72fac9", "0F12E9A3", "IMG_6974", "IMG_7052", "3e7926a3", "5f99dc7e", "IMG_7459", "IMG_7537", "A178C264", "IMG_7803", "IMG_7874", "IMG_7886", "IMG_8122", "IMG_8215", "022DA1CC", "82E081CE", "8D0E2F37", "B50D2159", "IMG_8641", "IMG_8684", "b5dd13aa", "IMG_8805", "IMG_8812", "DD8D7A3D", "IMG_9095"];
+const SZ = {"IMG_7537": [1050, 1400], "IMG_6242": [1050, 1400], "B50D2159": [787, 1400], "IMG_3739": [1400, 1050], "IMG_6519": [1400, 1050], "IMG_6240": [1050, 1400], "IMG_6004": [1050, 1400], "IMG_6002": [1400, 1050], "A7C20A78": [1400, 787], "0F12E9A3": [787, 1400], "IMG_4493": [1400, 1050], "da040d4f": [787, 1400], "IMG_6683": [1050, 1400], "IMG_7803": [1050, 1400], "IMG_3744": [1050, 1400], "82E081CE": [787, 1400], "0BFC1060": [787, 1400], "IMG_8805": [1400, 1050], "A178C264": [787, 1400], "D93BF9F8": [787, 1400], "IMG_8812": [1400, 1050], "acf2a553": [1050, 1400], "b5dd13aa": [1050, 1400], "47951080": [787, 1400], "IMG_6974": [1050, 1400], "8D0E2F37": [787, 1400], "IMG_5641": [1050, 1400], "IMG_4358": [1400, 1050], "2f139eda": [787, 1400], "3244e4e8": [912, 1368], "6376C909": [787, 1400], "IMG_4499": [1050, 1400], "IMG_8641": [1050, 1400], "IMG_4366": [1050, 1400], "IMG_8684": [1050, 1400], "IMG_7459": [1050, 1400], "IMG_4381": [1050, 1400], "0AB2FD42": [787, 1400], "IMG_7886": [1050, 1400], "IMG_6663": [1400, 1050], "IMG_7874": [1050, 1400], "IMG_5837": [1050, 1400], "c665a9c9": [1050, 1400], "1d72fac9": [960, 1280], "IMG_4386": [1050, 1400], "FB34C241": [1400, 787], "IMG_7052": [1050, 1400], "IMG_4345": [1400, 1050], "DD8D7A3D": [787, 1400], "3e7926a3": [864, 1296], "IMG_6238": [1050, 1400], "022DA1CC": [1400, 787], "IMG_9095": [1050, 1400], "5f99dc7e": [864, 1296], "IMG_8215": [1050, 1400], "IMG_5776": [1050, 1400], "IMG_6697": [1050, 1400], "IMG_8122": [1050, 1400]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = (n, cls='') => { const s = SZ[n] || [1050,1400]; return `<img src="fotos/${n}.jpg" width="${s[0]}" height="${s[1]}" loading="lazy" decoding="async" alt="" data-n="${n}" ${cls}>`; };
+
+document.documentElement.classList.add('js');
+document.getElementById('linha').innerHTML = D.map(x => {
+  if (x.ano) return `<div class="ano">${x.ano}</div>`;
+  if (x.marco) return `<div class="marco"><span class="dot"></span><div class="grande">${esc(x.marco)}</div><div class="sub">${esc(x.sub)}</div></div>`;
+  return `<article class="m${x.wide?' wide':''}"><span class="dot"></span>
+    <div class="txt"><p class="data">${esc(x.d)}</p><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>
+    <div class="fotos">${x.f.map(n => `<figure class="print" data-cap="${esc(x.t)}">${img(n)}<span class="stamp">${esc(ST[n]||'')}</span></figure>`).join('')}</div>
+  </article>`;
+}).join('');
+
+const ALL = ORDER;
+document.getElementById('grade').innerHTML = ALL.map(n => `<img src="fotos/${n}.jpg" loading="lazy" decoding="async" alt="" data-n="${n}">`).join('');
+
+/* contador */
+const inicio = new Date(2024, 11, 16, 0, 0, 0);
+const ext = n => n.toLocaleString('pt-BR');
+function conta(){
+  const ms = Date.now() - inicio;
+  const dias = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, mi = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  document.getElementById('contador').innerHTML = `<b>${ext(dias)}</b> dias, <b>${h}</b> h, <b>${mi}</b> min e <b>${String(s).padStart(2,'0')}</b> s de nós. E contando.`;
+}
+conta(); setInterval(conta, 1000);
+
+/* revelar ao rolar */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.m').forEach(m => io.observe(m));
+
+/* trilha desenhada */
+const tr = document.querySelector('.trilha'), tp = document.getElementById('tp'), tg = document.getElementById('tg'), lan = document.getElementById('lanterna');
+let len = 0;
+function traca(){
+  const r = tr.getBoundingClientRect(), w = r.width;
+  const x0 = w < 720 ? 12 : w/2;
+  const pts = [[x0, 0]];
+  tr.querySelectorAll('.dot').forEach((d,i) => {
+    const b = d.getBoundingClientRect();
+    const y = b.top - r.top;
+    pts.push(w < 720 ? [i%2 ? 16 : 8, y] : [w/2 + (i%2 ? w*.12 : -w*.12), y]);
+  });
+  pts.push([x0, r.height]);
+  let p = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0,y0] = pts[i-1], [x1,y1] = pts[i], my = (y0+y1)/2;
+    p += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`;
+  }
+  tp.setAttribute('d', p); tg.setAttribute('d', p);
+  len = tp.getTotalLength();
+  tp.style.strokeDasharray = len;
+  anda();
+}
+function anda(){
+  if (!len) return;
+  const r = tr.getBoundingClientRect();
+  const k = Math.min(1, Math.max(0, (innerHeight*0.6 - r.top) / r.height));
+  tp.style.strokeDashoffset = len * (1 - k);
+  const pt = tp.getPointAtLength(len * k);
+  lan.setAttribute('cx', pt.x); lan.setAttribute('cy', pt.y);
+  lan.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0);
+}
+const ro = new ResizeObserver(traca); ro.observe(tr);
+addEventListener('scroll', () => requestAnimationFrame(anda), {passive:true});
+
+/* vaga-lumes */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('canvas.ff').forEach(cv => {
+  const cx = cv.getContext('2d'); let W, H, bugs = [], vis = false;
+  const spr = document.createElement('canvas'); spr.width = spr.height = 32;
+  const sc = spr.getContext('2d'), g = sc.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,'rgba(255,214,130,1)'); g.addColorStop(.25,'rgba(255,170,80,.5)'); g.addColorStop(1,'rgba(255,150,60,0)');
+  sc.fillStyle = g; sc.fillRect(0,0,32,32);
+  function size(){ const dpr = Math.min(2, devicePixelRatio||1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    bugs = Array.from({length: Math.round(W*H/22000)}, () => ({x:Math.random()*W, y:H*0.25+Math.random()*H*0.75, a:Math.random()*6.28, s:.15+Math.random()*.35, p:Math.random()*6.28, z:.5+Math.random()})); }
+  function step(t){
+    cx.clearRect(0,0,W,H);
+    for (const b of bugs) {
+      if (!calm) { b.a += (Math.random()-.5)*.2; b.x += Math.cos(b.a)*b.s; b.y += Math.sin(b.a)*b.s*.6;
+        if (b.x<0) b.x=W; if (b.x>W) b.x=0; if (b.y<H*.2) b.y=H; if (b.y>H) b.y=H*.2; }
+      const o = calm ? .7 : (Math.sin(t/900 + b.p) + 1) / 2;
+      cx.globalAlpha = o; const s = 14*b.z; cx.drawImage(spr, b.x-s/2, b.y-s/2, s, s);
+    }
+    if (vis && !calm) requestAnimationFrame(step);
+  }
+  const ob = new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(step); });
+  const ro2 = new ResizeObserver(() => { size(); step(0); }); ro2.observe(cv); ob.observe(cv);
+});
+
+/* lightbox */
+const dlg = document.getElementById('dlg');
+document.addEventListener('click', e => {
+  const im = e.target.closest('.print img, .print, .grade img');
+  if (im) { const el = im.tagName === 'IMG' ? im : im.querySelector('img'); const n = el.dataset.n;
+    dlg.querySelector('img').src = `fotos/${n}.jpg`; dlg.querySelector('p').textContent = (ST[n]||'') + ''; dlg.showModal(); return; }
+  if (e.target === dlg || e.target.closest('dialog')) dlg.close();
+});
+
+/* porta */
+let batidas = 0;
+const bt = document.getElementById('bater'), toc = document.getElementById('toc'), cena = document.getElementById('cena'), pres = document.getElementById('presente');
+bt.addEventListener('click', () => {
+  batidas++;
+  toc.textContent = ['toc.','toc, toc.','toc, toc, toc.'][batidas-1] || '';
+  cena.classList.remove('shake'); void cena.offsetWidth; cena.classList.add('shake');
+  if (navigator.vibrate) try { navigator.vibrate(40); } catch(_){}
+  if (batidas >= 3) setTimeout(() => { pres.classList.add('aberta'); setTimeout(() => document.getElementById('revela').scrollIntoView({behavior: calm?'auto':'smooth', block:'start'}), 1900); }, 500);
+});
+
+/* contagem pra viagem */
+const ida = new Date(2026, 11, 21), volta = new Date(2026, 11, 24);
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const dd = Math.round((ida - hoje) / 864e5);
+document.getElementById('falta').textContent =
+  hoje >= volta ? 'E foi assim que a gente fechou o segundo ano.' :
+  hoje >= ida ? 'É agora. A gente já tá lá.' :
+  dd === 1 ? 'Falta só um dia. Amanhã a gente vai.' : `Faltam ${dd} dias.`;
+
+/* lista da mala */
+const itens = ['Casaco pra noite','Pijama quentinho','Repelente','Tênis pra trilha','Roupa de banho','Protetor solar','Lanterna','Carregador','Um livro','Aquela playlist','Disposição pra não fazer nada','Eu (já tô indo)'];
+let marc = {};
+try { marc = JSON.parse(localStorage.getItem('mala') || '{}'); } catch(_){}
+document.getElementById('lista').innerHTML = itens.map((t,i) => `<li><label><input type="checkbox" id="i${i}" ${marc[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+document.getElementById('lista').addEventListener('change', e => { marc[e.target.id.slice(1)] = e.target.checked; try { localStorage.setItem('mala', JSON.stringify(marc)); } catch(_){} });
+/* música: player do YouTube escondido; toca no primeiro toque */
+const VIDEO = 'aVO-QNe7AOw';  /* id do vídeo de "Depois da Lida" no YouTube */
+let yt = null, pronto = false;
+/* se o YouTube não carregar, volta o link pra ela dar o play */
+function semPlayer(){ yt = null; document.querySelector('.musica').hidden = false; document.querySelector('.musica+.desce').firstChild.textContent = 'e desce devagar'; document.getElementById('som').hidden = true; }
+if (VIDEO) {
+  document.getElementById('portao').hidden = false;
+  document.querySelector('.musica').hidden = true;
+  document.querySelector('.musica+.desce').firstChild.textContent = 'desce devagar';
+  window.onYouTubeIframeAPIReady = () => { yt = new YT.Player('yt', {videoId: VIDEO, width: 1, height: 1, playerVars: {playsinline: 1, controls: 0, loop: 1, playlist: VIDEO}, events: {onReady: () => { pronto = true; }, onError: semPlayer}}); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = semPlayer; document.head.appendChild(s);
+}
+const som = document.getElementById('som');
+document.getElementById('comecar').addEventListener('click', () => {
+  document.getElementById('portao').hidden = true;
+  try { if (pronto) yt.playVideo(); else { const t = setInterval(() => { if (pronto) { clearInterval(t); yt.playVideo(); } }, 200); } } catch(_){}
+  if (yt) som.hidden = false;
+});
+som.addEventListener('click', () => {
+  if (!yt) return;
+  const off = som.classList.toggle('off');
+  off ? yt.pauseVideo() : yt.playVideo();
+  som.setAttribute('aria-label', off ? 'Tocar a música' : 'Pausar a música');
+});
+}
+</script>
+</body>
+</html>
