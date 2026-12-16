@@ -332,13 +332,24 @@ const tr = document.querySelector('.trilha'), tp = document.getElementById('tp')
 let len = 0;
 function traca(){
   const r = tr.getBoundingClientRect(), w = r.width;
-  const x0 = w < 720 ? 12 : w/2;
+  const cel = w < 720;
+  const x0 = cel ? 17 : w/2;
   const pts = [[x0, 0]];
-  tr.querySelectorAll('.dot').forEach((d,i) => {
-    const b = d.getBoundingClientRect();
-    const y = b.top - r.top;
-    pts.push(w < 720 ? [i%2 ? 16 : 8, y] : [w/2 + (i%2 ? w*.12 : -w*.12), y]);
-  });
+  if (cel) {
+    // no celular: trilha serpenteando pela margem esquerda, com curvas de largura e passo variados
+    const H = r.height; let y = 0, i = 0;
+    while (y < H - 60) {
+      y += 70 + 50 * Math.abs(Math.sin(i * 1.7));
+      const amp = 9 + 5 * Math.abs(Math.sin(i * 2.3));
+      pts.push([17 + (i % 2 ? amp : -amp), Math.min(y, H - 40)]);
+      i++;
+    }
+  } else {
+    tr.querySelectorAll('.dot').forEach((d,i) => {
+      const b = d.getBoundingClientRect();
+      pts.push([w/2 + (i%2 ? w*.12 : -w*.12), b.top - r.top]);
+    });
+  }
   pts.push([x0, r.height]);
   let p = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) {
