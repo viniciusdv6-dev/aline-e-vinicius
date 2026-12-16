@@ -422,7 +422,7 @@ try { marc = JSON.parse(localStorage.getItem('mala') || '{}'); } catch(_){}
 document.getElementById('lista').innerHTML = itens.map((t,i) => `<li><label><input type="checkbox" id="i${i}" ${marc[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
 document.getElementById('lista').addEventListener('change', e => { marc[e.target.id.slice(1)] = e.target.checked; try { localStorage.setItem('mala', JSON.stringify(marc)); } catch(_){} });
 /* música: player do YouTube escondido; toca no primeiro toque */
-const VIDEO = 'aVO-QNe7AOw';  /* id do vídeo de "Depois da Lida" no YouTube */
+const VIDEO = '8YkQVgNLxcA';  /* id do vídeo de "Depois da Lida" no YouTube */
 let yt = null, pronto = false;
 /* se o YouTube não carregar, volta o link pra ela dar o play */
 function semPlayer(){ yt = null; document.querySelector('.musica').hidden = false; document.querySelector('.musica+.desce').firstChild.textContent = 'e desce devagar'; document.getElementById('som').hidden = true; }
